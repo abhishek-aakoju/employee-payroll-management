@@ -1,39 +1,33 @@
+# Employee Payroll Calculator
 
-# Employee Payroll Management System
+A JavaScript console exercise that demonstrates functions, conditional logic, input validation and salary calculations using a sample employee.
 
-## About
-A JavaScript-based project that calculates employee monthly salaries using functions.
+## Calculation rules
 
-## Features
-- Calculate HRA (20%)
-- Calculate DA (15%)
-- Calculate employee bonus
-- Calculate salary deductions
-- Calculate gross salary
-- Calculate net salary
-- Generate employee payslip
-- Validate employee details
+- HRA: 20% of basic salary
+- DA: 15% of basic salary
+- Bonus: 20% for experience above five years and rating at least four; otherwise 10% for experience above three years and rating at least three; otherwise 5%
+- Deduction: proportional to days absent from a fixed 30-day month
+- Net salary: gross salary minus deduction
 
-## Technologies Used
-- JavaScript
-- Node.js
-- Git
-- GitHub
+These are illustrative rules, not statutory payroll or tax calculations.
 
-## How to Run
+## Run locally
 
-1. Clone the repository.
-2. Open the project folder in VS Code.
-3. Run the following command:
+Install Node.js 20 or newer, clone this repository and run:
 
+```sh
 node index.js
+node --test payroll.test.js
+```
 
-## Sample Employee
-Name: Rahul
-Basic Salary: 50000
-Experience: 6 years
-Rating: 5
-Working Days: 27
+The included sample produces a net salary of Rs. 72,500. Edit the sample arguments to explore other inputs.
 
-## Expected Net Salary
-Rs. 72500
+## Structure
+
+- `index.js`: calculation functions, validation and console output
+- `payroll.test.js`: tests covering sample salary, bonus tiers, deductions and invalid inputs
+
+## Future improvements
+
+Interactive input, currency rounding, configurable salary rules and persistent employee records. This project currently has no database or web interface.
