@@ -62,52 +62,31 @@ function displayPayslip(name, basicSalary, hra, da, bonus,
     console.log("======================================");
 }
 
-// EMPLOYEE DETAILS
-let employeeName = "Rahul";
-let basicSalary = 50000;
-let experience = 6;
-let rating = 5;
-let workingDays = 27;
-
-// INPUT VALIDATION
-if (
-    employeeName === "" ||
-    basicSalary < 0 ||
-    experience < 0 ||
-    rating < 1 ||
-    rating > 5 ||
-    workingDays < 0 ||
-    workingDays > 30
-) {
-    console.log("Invalid Employee Details");
+function validateEmployee(name, basicSalary, experience, rating, workingDays) {
+    return typeof name === "string" && name.trim().length > 0 &&
+        Number.isFinite(basicSalary) && basicSalary >= 0 &&
+        Number.isFinite(experience) && experience >= 0 &&
+        Number.isFinite(rating) && rating >= 1 && rating <= 5 &&
+        Number.isInteger(workingDays) && workingDays >= 0 && workingDays <= 30;
 }
-else {
 
-    // CALLING FUNCTIONS
-    let hra = calculateHRA(basicSalary);
-
-    let da = calculateDA(basicSalary);
-
-    let bonus = calculateBonus(basicSalary, experience, rating);
-
-    let deduction = calculateDeduction(basicSalary, workingDays);
-
-    let grossSalary = calculateGrossSalary(
-        basicSalary, hra, da, bonus
-    );
-
-    let netSalary = calculateNetSalary(grossSalary, deduction);
-
-    // DISPLAY PAYSLIP
-    displayPayslip(
-        employeeName,
-        basicSalary,
-        hra,
-        da,
-        bonus,
-        grossSalary,
-        workingDays,
-        deduction,
-        netSalary
-    );
+function calculatePayroll(name, basicSalary, experience, rating, workingDays) {
+    if (!validateEmployee(name, basicSalary, experience, rating, workingDays)) {
+        throw new TypeError("Invalid Employee Details");
+    }
+    const hra = calculateHRA(basicSalary);
+    const da = calculateDA(basicSalary);
+    const bonus = calculateBonus(basicSalary, experience, rating);
+    const deduction = calculateDeduction(basicSalary, workingDays);
+    const grossSalary = calculateGrossSalary(basicSalary, hra, da, bonus);
+    const netSalary = calculateNetSalary(grossSalary, deduction);
+    return { name, basicSalary, hra, da, bonus, grossSalary, workingDays, deduction, netSalary };
 }
+
+if (require.main === module) {
+    const p = calculatePayroll("Rahul", 50000, 6, 5, 27);
+    displayPayslip(p.name, p.basicSalary, p.hra, p.da, p.bonus,
+        p.grossSalary, p.workingDays, p.deduction, p.netSalary);
+}
+
+module.exports = { calculatePayroll, validateEmployee, calculateBonus, calculateDeduction };
